@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Favorite Person 💫</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom, #fff0f6, #ffe6f0);
+      color: #5c3c4d;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .container {
+      padding: 2em 1em;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .slide.active {
+      display: block;
+      opacity: 1;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 1em;
+    }
+
+    p {
+      font-size: 1.3em;
+      margin: 1em 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff9acb;
+      color: white;
+      cursor: pointer;
+      margin-top: 1.5em;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      width: 20px;
+      height: 20px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/3/34/Red_Heart.svg') no-repeat center;
+      background-size: contain;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    footer {
+      font-size: 0.9em;
+      color: #a27795;
+      margin-top: 2em;
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/16/audio_c54b5be1b7.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="slide active" id="slide1">
+      <h1>Happy Friendship Day, Sanika! 💞</h1>
+      <p>This isn’t just a message. It's a *mini-journey* for someone very special 💫</p>
+      <button onclick="nextSlide(2)">Start 🎀</button>
+    </div>
+
+    <div class="slide" id="slide2">
+      <p>Chapter 1: First Vibes ✨</p>
+      <p>From day one… you’ve had this comfort vibe that’s hard to explain but easy to feel.</p>
+      <button onclick="nextSlide(3)">Next ➡️</button>
+    </div>
+
+    <div class="slide" id="slide3">
+      <p>Chapter 2: Things I Adore 💗</p>
+      <p>Your smile. Your madness. Your little “hmm” texts. Your care in silences.</p>
+      <button onclick="nextSlide(4)">More 💬</button>
+    </div>
+
+    <div class="slide" id="slide4">
+      <p>Chapter 3: Your Magic 🌟</p>
+      <p>Even when you feel lost, you unknowingly bring light to others.</p>
+      <button onclick="nextSlide(5)">Last ✨</button>
+    </div>
+
+    <div class="slide" id="slide5">
+      <p>You’re not just a friend.<br>You’re my soft place in a loud world 💖</p>
+      <p>Thanks for being *you.*</p>
+      <button onclick="startHearts()">Click to End 🌈</button>
+    </div>
+
+    <div class="slide" id="slide6">
+      <p>💘 You deserve all the smiles in the world 💘</p>
+      <p>– from someone who’s glad you exist 🌍</p>
+      <footer>Made with love by ur Advikkk 💜</footer>
+    </div>
+  </div>
+
+  <div id="heartContainer"></div>
+
+  <script>
+    function nextSlide(n) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById('slide' + n).classList.add('active');
+    }
+
+    function startHearts() {
+      nextSlide(6);
+      for (let i = 0; i < 50; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        heart.style.top = '-30px';
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+</body>
+</html>
+"""
+
